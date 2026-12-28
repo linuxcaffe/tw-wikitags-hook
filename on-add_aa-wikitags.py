@@ -11,7 +11,9 @@ if _os_timing.environ.get('TW_TIMING'):
 
     _atexit.register(_report_timing)
 
-## version 0.2.0
+## version 1.1.0
+# aa- in the name: hooks run in filename order, and this one goes first, so the hooks that look at
+# tags (need-priority, gittw) see the ones written in the description
 import json
 import re
 import sys
@@ -31,13 +33,13 @@ import sys
 
 ### SETUP
 # Save (or symlink) this file as
-#   ~/.task/hooks/on-add_wikitags.py
+#   ~/.task/hooks/on-add_aa-wikitags.py
 # change to that directory:
 #   $ cd ~/.task/hooks
 # make the script executable:
-#   $ chmod +x on-add_wikitags.py
+#   $ chmod +x on-add_aa-wikitags.py
 # then create a symlink to that file, to make it an on-modify hook as well:
-#   $ ln -s on-add_wikitags.py on-modify_wikitags.py
+#   $ ln -s on-add_aa-wikitags.py on-modify_aa-wikitags.py
 # so that tags are created whether you are adding OR modifying a task
 
 def add_inline_tags(task):

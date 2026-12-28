@@ -21,5 +21,7 @@ The advantages are;
 - There's also valuable information seeing :tags:like: :this: in description text and knowing that means taskwarrior +tags +like +this exist as metadata in the actual task info, even if +tag metadata is not always displayed in various reports, or taskwikis. 
 
 
+The hook is `on-add_aa-wikitags.py` since 1.1.0 (it was `on-add_wikitags.py`): `aa-` makes it run before the other hooks, so those that look at tags see these too. `tw -u wikitags` replaces the old file; installed by hand, delete the old one yourself.
+
 (install notes can be found in the script comments.)
 
