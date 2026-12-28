@@ -1,0 +1,9 @@
+# wikitags.rc: your words for emoji (tw-wikitags). Only the hook and moji read this file; don't include it.
+#
+# wikitags.emoji.WORD = EMOJI     :WORD: in a new task's description adds the tag EMOJI, not WORD.
+#                                 The description stays as you typed it. Capitals don't matter.
+#
+# Take the # off to use one. To find more: moji
+#
+# wikitags.emoji.fire = 🔥
+# wikitags.emoji.seed = 🌱

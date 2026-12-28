@@ -11,10 +11,11 @@ if _os_timing.environ.get('TW_TIMING'):
 
     _atexit.register(_report_timing)
 
-## version 1.1.1
+## version 1.2.0
 # aa- in the name: hooks run in filename order, and this one goes first, so the hooks that look at
 # tags (need-priority, gittw) see the ones written in the description
 import json
+import os
 import re
 import sys
 
@@ -29,6 +30,7 @@ import sys
 #    $ task add I saw :bob: in the :tool:shed:
 # Into the equivalent of
 #    $ task add I saw :bob: in the :tool:shed: +bob +tool +shed
+# With "wikitags.emoji.fire = 🔥" in ~/.task/config/wikitags.rc, :fire: adds the tag 🔥, not fire
 # This :tag:format: is used by vimwiki (taskwiki), orgmode and  *ledger
 
 ### SETUP
@@ -48,10 +50,28 @@ for _s in (sys.stdin, sys.stdout):
     _s.reconfigure(encoding='utf-8', errors='surrogateescape')
 
 
+def emoji_words():
+    """{word: emoji} from wikitags.rc; none if it can't be read, and then :fire: is the tag fire"""
+    words = {}
+    try:
+        folder = os.environ.get('TW_TASK_DIR') or os.path.expanduser('~/.task')
+        with open(os.path.join(folder, 'config', 'wikitags.rc'), encoding='utf-8', errors='replace') as f:
+            for line in f:
+                key, _, value = line.partition('#')[0].partition('=')
+                key, value = key.strip(), value.split()
+                if key.startswith('wikitags.emoji.') and len(value) == 1:
+                    words[key[15:].lower()] = value[0]
+    except OSError:
+        pass
+    return words
+
+
 def add_inline_tags(task):
     inline_tags = re.findall(r"(?:\A| ):([^ ]+):", task['description'])
+    words = emoji_words() if inline_tags else {}
     for tags in inline_tags:
        for tag in tags.split(":"):
+           tag = words.get(tag.lower(), tag)
            if 'tags' not in task:
               task['tags'] = [tag]
            elif tag not in task['tags']:
