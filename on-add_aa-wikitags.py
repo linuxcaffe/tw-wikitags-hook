@@ -11,7 +11,7 @@ if _os_timing.environ.get('TW_TIMING'):
 
     _atexit.register(_report_timing)
 
-## version 1.1.0
+## version 1.1.1
 # aa- in the name: hooks run in filename order, and this one goes first, so the hooks that look at
 # tags (need-priority, gittw) see the ones written in the description
 import json
@@ -42,6 +42,12 @@ import sys
 #   $ ln -s on-add_aa-wikitags.py on-modify_aa-wikitags.py
 # so that tags are created whether you are adding OR modifying a task
 
+# UTF-8 in and out, any other byte kept as it is. Text goes back unescaped (ensure_ascii=False): task stores an
+# emoji it gets as \ud83c\udf89 as bytes that aren't UTF-8.
+for _s in (sys.stdin, sys.stdout):
+    _s.reconfigure(encoding='utf-8', errors='surrogateescape')
+
+
 def add_inline_tags(task):
     inline_tags = re.findall(r"(?:\A| ):([^ ]+):", task['description'])
     for tags in inline_tags:
@@ -51,7 +57,7 @@ def add_inline_tags(task):
            elif tag not in task['tags']:
               task['tags'].append(tag)
 
-    print(json.dumps(task))
+    print(json.dumps(task, ensure_ascii=False))
 
 
 old = sys.stdin.readline()

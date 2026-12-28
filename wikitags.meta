@@ -2,7 +2,7 @@
 # Lets you write :tags: inline in the description when adding a task, the same as +tags
 
 name=wikitags
-version=1.1.0
+version=1.1.1
 type=hook
 description=Lets you write :tags: inline in the description when adding a task, the same as +tags
 repo=https://github.com/linuxcaffe/tw-wikitags-hook
