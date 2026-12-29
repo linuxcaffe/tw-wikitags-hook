@@ -73,7 +73,7 @@ def test_moji_lists_your_words_first(config):
 def test_moji_in_a_command(tmp_path):
     """Only the emoji on stdout, the clipboard left alone, and nothing at all without fzf"""
     fzf = tmp_path / 'fzf'
-    fzf.write_text('#!/bin/sh\n/bin/grep seedling\n')
+    fzf.write_text('#!/bin/sh\ncase "$*" in *--exact*) exit 2;; esac      # bits of words are enough\n/bin/grep seedling\n')
     fzf.chmod(0o755)
     (tmp_path / 'xclip').write_text(f'#!/bin/sh\ntouch {tmp_path}/COPIED\n')
     (tmp_path / 'xclip').chmod(0o755)

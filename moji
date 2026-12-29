@@ -65,7 +65,7 @@ def main(args):
             return 1
         print('\n'.join(found) if found else 'moji: no match', file=sys.stdout if found else sys.stderr)
         return 0 if found else 1
-    r = subprocess.run(['fzf', '--exact', '--tiebreak=index', '--prompt=emoji> ', '--query=' + ' '.join(words)],
+    r = subprocess.run(['fzf', '--tiebreak=index', '--prompt=emoji> ', '--query=' + ' '.join(words)],
                        input='\n'.join(lines).encode(), stdout=subprocess.PIPE)
     if r.returncode or not r.stdout:
         return r.returncode or 1
