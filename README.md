@@ -21,18 +21,31 @@ The advantages are;
 - There's also valuable information seeing :tags:like: :this: in description text and knowing that means taskwarrior +tags +like +this exist as metadata in the actual task info, even if +tag metadata is not always displayed in various reports, or taskwikis. 
 
 
-## Emoji tags
+## Emoji
 
-An emoji makes a good tag: small, and easy to spot in a report. Give one a word in `~/.task/config/wikitags.rc`,
+There are two ways to see an emoji for a tag.
+
+**The tag stays a word, and only shows as an emoji.** This is the one to choose if you have Taskwarrior 2.7 or tw-web: `:car:`
+adds the tag `car`, and that's what you type in filters, contexts and settings. Put the symbol in your configuration
+(`~/.taskrc`, or a file it includes, not `wikitags.rc`):
+
+`tag.car.indicator=🚗`
+
+It shows in the `tags.indicator` column of a report, and on tw-web's lines. Taskwarrior 2.6 shows its `+` there.
+
+**The tag is an emoji.** This works with any Taskwarrior 2, in every report that shows tags, but then the emoji is what you
+filter on. Give it a word in `~/.task/config/wikitags.rc`,
 
 `wikitags.emoji.fire = 🔥`
 
 and `task add the boiler is on :fire:` adds the tag `🔥` instead of `fire`. The description stays as you typed it, and
 `task +🔥` finds it. Words without a line there are tags as before, and so is a `+fire` that you type.
 
-`moji` finds an emoji by its name: `moji fire`, Enter, and it's printed and copied. It works inside a command too:
-`task add +$(moji) call the plumber`. Your own words come first. It only has emoji that keep reports lined up, so no flags
-or red heart. Choosing needs [fzf](https://github.com/junegunn/fzf); `moji -l fire` lists the matches without it.
+`moji` finds an emoji by its name, for either way: `moji auto`, Enter on 🚗, and it's printed and copied (the names
+are Unicode's, so a car is an "automobile"). It works inside a
+command too: `task config tag.car.indicator $(moji auto)`. The words in your `wikitags.rc` come first. It only has emoji that
+keep reports lined up, so no flags or red heart. Choosing needs [fzf](https://github.com/junegunn/fzf); `moji -l auto` lists
+the matches without it.
 
 ## Notes
 

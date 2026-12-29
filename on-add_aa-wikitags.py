@@ -11,7 +11,7 @@ if _os_timing.environ.get('TW_TIMING'):
 
     _atexit.register(_report_timing)
 
-## version 1.2.0
+## version 1.2.1
 # aa- in the name: hooks run in filename order, and this one goes first, so the hooks that look at
 # tags (need-priority, gittw) see the ones written in the description
 import json
