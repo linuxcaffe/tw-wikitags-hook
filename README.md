@@ -41,11 +41,14 @@ filter on. Give it a word in `~/.task/config/wikitags.rc`,
 and `task add the boiler is on :fire:` adds the tag `🔥` instead of `fire`. The description stays as you typed it, and
 `task +🔥` finds it. Words without a line there are tags as before, and so is a `+fire` that you type.
 
-`moji` finds an emoji by its name, for either way: `moji auto`, Enter on 🚗, and it's printed and copied (the names
-are Unicode's, so a car is an "automobile"). It works inside a
-command too: `task config tag.car.indicator $(moji auto)`. The words in your `wikitags.rc` come first. It only has emoji that
-keep reports lined up, so no flags or red heart. Choosing needs [fzf](https://github.com/junegunn/fzf); `moji -l auto` lists
-the matches without it.
+`moji` finds an emoji by its name, for either way: `moji car`, Enter, and it's printed and copied. It works inside a
+command too: `task config tag.car.indicator $(moji car)`. It knows Unicode's names and some everyday words (`urgent`,
+`groceries`), and bits of words are enough: `grn hart`. The words in your `wikitags.rc` come first. It only has emoji that
+keep reports lined up, so no flags or red heart. Choosing needs [fzf](https://github.com/junegunn/fzf); `moji -l car` lists
+the matches without it, for whole words.
+
+With [tw-tweak](https://github.com/linuxcaffe/tw-tweak), `tw report` picks symbols for tags too: `i` on a `tags.indicator` column
+lists your tags.
 
 ## Notes
 

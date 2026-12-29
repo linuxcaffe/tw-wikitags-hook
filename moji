@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-# version 1.2.1
+# version 1.3.0
 """moji: find an emoji by its name. Part of tw-wikitags.
 
     moji [WORDS]              choose one; it's printed, and copied to the clipboard
     task add +$(moji) ...     use it in a command (printed only)
     moji -l [WORDS]           list the matches
 
-Your own words (wikitags.emoji.fire = ... in ~/.task/config/wikitags.rc) come first, then the names in Unicode.
+Your own words (wikitags.emoji.fire = ... in ~/.task/config/wikitags.rc) come first, then the names
+in Unicode, some with everyday words too (urgent, groceries). Bits of words are enough: grn hart.
 Only emoji that are one character, and two columns wide everywhere, so reports stay lined up: no flags, families
 or red heart. Choosing needs fzf; without it, moji lists.
 """
@@ -15,6 +16,24 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+
+# First in the list, with words that Unicode's names don't have. A copy of HANDY in tw-tweak's tweak_symbols.py, without
+# the plain symbols: each app can be installed alone. tw-tweak's tests compare them.
+HANDY = {
+    '👤': 'person user who', '👥': 'people group team', '🧑': 'person', '👶': 'baby kid child', '👪': 'family',
+    '🤖': 'bot ai claude', '🐱': 'pet', '🐶': 'pet', '🏠': 'home', '🏢': 'work office', '🏫': 'school',
+    '🏥': 'doctor health', '🏦': 'money', '🛒': 'shop buy groceries', '🚗': 'car drive travel', '🚲': 'bike',
+    '🚌': 'transit', '📅': 'date due plan', '📆': 'date', '⏰': 'alarm time reminder', '⏳': 'wait waiting',
+    '⌛': 'late', '🕘': 'time', '🔁': 'recur again', '🔔': 'remind alert', '🔥': 'urgent hot', '🚨': 'urgent alert',
+    '❗': 'important', '❓': 'question', '⭐': 'favorite star', '🚩': 'flag', '📌': 'pin', '🔒': 'private blocked',
+    '🔗': 'link depends', '🚧': 'blocked wip', '🛑': 'stop blocked', '✅': 'done ok', '❌': 'no cancel', '🟢': 'go',
+    '🟡': 'maybe', '🔴': 'stop', '💰': 'pay', '💵': 'cash pay', '💳': 'pay', '🧾': 'bill invoice', '📞': 'call phone',
+    '📱': 'phone', '📧': 'email', '💬': 'chat talk', '📝': 'note write', '📄': 'document', '📎': 'attach',
+    '📚': 'read study', '💡': 'idea', '🔧': 'fix tool', '🔨': 'build', '🧹': 'clean chore', '💻': 'code computer',
+    '🐛': 'issue', '🧪': 'test', '🚀': 'launch release', '🎯': 'goal', '🏆': 'win', '🎁': 'present', '🎂': 'party',
+    '🎵': 'music', '🎬': 'film movie', '🍴': 'food eat', '☕': 'break', '🌱': 'garden', '🌙': 'night',
+    '💤': 'someday sleep', '💊': 'health medicine', '🏃': 'exercise run',
+}
 
 
 def own():
@@ -34,9 +53,11 @@ def own():
 
 
 def named():
+    for c, words in HANDY.items():
+        yield c, f'{unicodedata.name(c).lower()} ({words})'
     for n in (*range(0x2300, 0x2E00), *range(0x1F300, 0x1FB00)):
         c = chr(n)
-        if unicodedata.east_asian_width(c) == 'W' and unicodedata.category(c) == 'So':
+        if unicodedata.east_asian_width(c) == 'W' and unicodedata.category(c) == 'So' and c not in HANDY:
             yield c, unicodedata.name(c).lower()
 
 

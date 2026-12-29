@@ -64,10 +64,13 @@ def moji(*args, path='/usr/bin:/bin', **env):
 def test_moji_lists_your_words_first(config):
     config('wikitags.emoji.hot = 🔥\n')
     out = moji('-l').stdout.splitlines()
-    assert out[0] == '🔥  :hot:' and '🌱  seedling' in out and len(out) > 900
+    assert out[0] == '🔥  :hot:' and '🌱  seedling (garden)' in out and len(out) > 900
     assert not [l for l in out if l[0] in '❤☎✈〈']
     assert moji('-l', 'spool', 'thread', LC_ALL='C').stdout == '🧵  spool of thread\n'
     assert moji('-l', 'xyzzy').returncode == 1
+    names = [l.split()[0] for l in out[1:]]
+    assert len(names) == len(set(names)), 'each once'
+    assert '🔥' in moji('-l', 'urgent').stdout and moji('-l', 'car').stdout.splitlines()[0] == '🚗  automobile (car drive travel)'
 
 
 def test_moji_in_a_command(tmp_path):
